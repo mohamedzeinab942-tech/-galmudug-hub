@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>Xarunta Ganacsiga &amp; Wararka Galmudug</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --flag:   #0E52B2;   /* Galmudug flag blue */
+  --flagdk: #0A3D8A;   /* darker flag blue */
+  --flaglt: #1A6FE8;   /* lighter flag blue */
+  --white:  #FFFFFF;
+  --offwhite:#EFF5FF;
+  --gold:   #FFD700;
+  --green:  #2CA44E;
+  --sky:    #A8D4FF;
+  --card:   rgba(255,255,255,0.10);
+  --cardh:  rgba(255,255,255,0.16);
+  --border: rgba(255,255,255,0.18);
+  --dim:    rgba(255,255,255,0.60);
+  --serif:  'Playfair Display',Georgia,serif;
+  --sans:   'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth;height:100%}
+body{
+  font-family:var(--sans);
+  background:var(--flag);
+  color:var(--white);
+  min-height:100vh;
+  padding-bottom:72px; /* bottom nav height */
+  overflow-x:hidden;
+}
+
+/* ── FLAG STRIPES BACKGROUND ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background:
+    linear-gradient(180deg,
+      var(--flagdk) 0%,
+      var(--flag)   30%,
+      var(--flag)   70%,
+      var(--flagdk) 100%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,transparent 60px,
+      rgba(255,255,255,0.025) 60px,rgba(255,255,255,0.025) 62px
+    );
+  pointer-events:none;z-index:0;
+}
+
+/* ════════════════════════════
+   FOUNDER HERO — TOP ALWAYS
+   ════════════════════════════ */
+.founder-hero{
+  position:relative;z-index:20;
+  background:linear-gradient(135deg,var(--flagdk) 0%,#0B3F8F 40%,var(--flagdk) 100%);
+  border-bottom:3px solid var(--gold);
+  padding:0;
+  overflow:hidden;
+}
+/* Flag star decoration */
+.founder-hero::before{
+  content:'★';
+  position:absolute;
+  font-size:160px;
+  color:rgba(255,255,255,0.06);
+  top:-20px;right:-10px;
+  line-height:1;
+  pointer-events:none;
+}
+/* White stripe accents */
+.founder-hero::after{
+  content:'';
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:3px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);
+}
+.founder-inner{
+  display:flex;align-items:center;
+  justify-content:space-between;
+  padding:16px 18px 14px;
+  gap:12px;flex-wrap:wrap;
+  position:relative;z-index:2;
+}
+.founder-left{display:flex;align-items:center;gap:13px}
+.founder-avatar{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),#E0950A);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;flex-shrink:0;
+  box-shadow:0 0 0 3px rgba(255,215,0,0.35),0 4px 16px rgba(0,0,0,0.3);
+}
+.founder-text .fname{
+  font-family:var(--serif);
+  font-size:1.15rem;font-weight:900;
+  color:var(--white);letter-spacing:.3px;line-height:1.2;
+}
+.founder-text .ftitle{
+  font-size:.64rem;color:var(--gold);
+  font-weight:700;letter-spacing:1.8px;
+  text-transform:uppercase;margin-top:3px;
+}
+.founder-right{
+  display:flex;flex-direction:column;align-items:flex-end;gap:4px;
+}
+.founder-cred{
+  background:rgba(255,215,0,0.15);
+  border:1px solid rgba(255,215,0,0.35);
+  border-radius:20px;padding:3px 11px;
+  font-size:.61rem;font-weight:600;
+  color:var(--gold);white-space:nowrap;
+}
+
+/* ════════════════════════════
+   STICKY HEADER (below founder)
+   ════════════════════════════ */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(10,61,138,0.97);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,0.15);
+  padding:10px 16px;
+}
+.header-top{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+.site-logo{
+  width:38px;height:38px;border-radius:9px;
+  background:linear-gradient(135deg,rgba(255,255,255,0.15),rgba(255,255,255,0.05));
+  border:1px solid rgba(255,255,255,0.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;flex-shrink:0;
+}
+.site-names h1{
+  font-family:var(--serif);
+  font-size:.95rem;font-weight:700;
+  color:var(--white);line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.site-names .sub{
+  font-size:.59rem;color:var(--sky);
+  letter-spacing:1.8px;font-weight:600;
+  text-transform:uppercase;margin-top:1px;
+}
+.search-box{
+  display:flex;align-items:center;
+  background:rgba(255,255,255,0.10);
+  border:1.5px solid rgba(255,255,255,0.20);
+  border-radius:30px;overflow:hidden;
+  transition:border-color .2s;
+}
+.search-box:focus-within{border-color:rgba(255,255,255,0.45)}
+.search-box .si{
+  padding:0 12px;
+  color:rgba(255,255,255,.45);font-size:.95rem;
+}
+.search-box input{
+  flex:1;background:transparent;border:none;outline:none;
+  color:var(--white);padding:9px 12px 9px 0;
+  font-size:.84rem;font-family:var(--sans);
+}
+.search-box input::placeholder{color:rgba(255,255,255,.38)}
+
+/* ════════════════════════════
+   CATEGORY NAV TABS
+   ════════════════════════════ */
+.cat-nav{
+  display:flex;overflow-x:auto;scrollbar-width:none;
+  gap:7px;padding:10px 16px;
+  background:rgba(0,0,0,0.20);
+  border-bottom:1px solid rgba(255,255,255,0.10);
+}
+.cat-nav::-webkit-scrollbar{display:none}
+.cat-btn{
+  display:flex;align-items:center;gap:5px;
+  background:rgba(255,255,255,0.08);
+  border:1.5px solid rgba(255,255,255,0.15);
+  border-radius:25px;padding:7px 14px;
+  font-size:.73rem;font-weight:600;
+  color:rgba(255,255,255,.60);
+  cursor:pointer;white-space:nowrap;
+  transition:all .2s;font-family:var(--sans);
+  flex-shrink:0;
+}
+.cat-btn:hover{background:rgba(255,255,255,0.14);color:var(--white)}
+.cat-btn.active{
+  background:var(--white);
+  border-color:var(--white);
+  color:var(--flag);
+  font-weight:700;
+  box-shadow:0 3px 12px rgba(0,0,0,0.25);
+}
+.cat-btn .cicon{font-size:.9rem}
+
+/* ════════════════════════════
+   SECTION LABEL
+   ════════════════════════════ */
+.section-label{
+  display:flex;align-items:center;gap:10px;
+  padding:16px 16px 10px;
+  position:relative;z-index:1;
+}
+.section-label h2{
+  font-family:var(--serif);
+  font-size:1.05rem;font-weight:700;color:var(--white);
+  flex:1;
+}
+.result-count{
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:20px;padding:3px 11px;
+  font-size:.67rem;font-weight:600;color:rgba(255,255,255,.75);
+}
+
+/* ════════════════════════════
+   SMALL SETUP NOTICE (dismissible)
+   ════════════════════════════ */
+.setup-banner{
+  margin:0 16px 10px;
+  background:rgba(255,215,0,0.10);
+  border:1px solid rgba(255,215,0,0.30);
+  border-radius:12px;padding:12px 14px;
+  display:none;position:relative;z-index:1;
+}
+.setup-banner.show{display:block}
+.setup-banner-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:6px;
+}
+.setup-banner-head span{font-size:.78rem;font-weight:700;color:var(--gold)}
+.setup-banner-close{
+  background:transparent;border:none;
+  color:rgba(255,215,0,.7);font-size:1rem;cursor:pointer;
+  padding:0;line-height:1;
+}
+.setup-banner p{font-size:.71rem;color:rgba(255,255,255,.65);line-height:1.6}
+.setup-banner code{
+  background:rgba(255,255,255,.1);
+  border-radius:4px;padding:1px 5px;
+  font-size:.68rem;color:var(--sky);
+}
+
+/* ════════════════════════════
+   CONTENT GRID
+   ════════════════════════════ */
+.content{padding:0 14px 16px;position:relative;z-index:1}
+.cards-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+@media(min-width:580px){.cards-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:880px){.cards-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* ════════════════════════════
+   NEWS / CONTENT CARD
+   ════════════════════════════ */
+.card{
+  background:rgba(255,255,255,0.10);
+  border:1px solid rgba(255,255,255,0.18);
+  border-radius:16px;overflow:hidden;
+  transition:all .22s;
+  animation:fadeUp .35s ease both;
+  backdrop-filter:blur(4px);
+}
+.card:hover{
+  background:rgba(255,255,255,0.16);
+  border-color:rgba(255,255,255,0.35);
+  transform:translateY(-3px);
+  box-shadow:0 10px 32px rgba(0,0,0,0.25);
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* Category top stripe */
+.card-stripe{height:4px;width:100%}
+
+.card-inner{padding:14px}
+
+/* Meta row: category + date */
+.card-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:9px;gap:6px;flex-wrap:wrap;
+}
+.cat-pill{
+  font-size:.59rem;font-weight:700;
+  padding:3px 9px;border-radius:20px;
+  text-transform:uppercase;letter-spacing:.8px;
+  white-space:nowrap;
+}
+/* Per-category pill colors */
+.cp-wararka   {background:rgba(239,68,68,.25);  color:#ff9a9a; border:1px solid rgba(239,68,68,.35)}
+.cp-siyaasadda{background:rgba(255,255,255,.18); color:#fff;    border:1px solid rgba(255,255,255,.30)}
+.cp-ganacsiga {background:rgba(52,209,122,.22);  color:#7ffeaa; border:1px solid rgba(52,209,122,.32)}
+.cp-caafimaad {background:rgba(168,85,247,.22);  color:#d4a4ff; border:1px solid rgba(168,85,247,.32)}
+.cp-haditka   {background:rgba(251,146,60,.22);  color:#ffc08a; border:1px solid rgba(251,146,60,.32)}
+.cp-other     {background:rgba(255,255,255,.10); color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.18)}
+
+.card-date{color:rgba(255,255,255,.45);font-size:.62rem;flex-shrink:0}
+
+/* Titles */
+.card-title-so{
+  font-family:var(--serif);
+  font-size:.94rem;font-weight:700;
+  color:var(--white);line-height:1.42;margin-bottom:3px;
+}
+.card-title-en{
+  font-size:.73rem;color:var(--sky);
+  font-weight:400;font-style:italic;
+  margin-bottom:9px;line-height:1.4;
+}
+
+/* Expandable body */
+.card-body{display:none}
+.card-body.open{display:block}
+.body-so{
+  font-size:.81rem;color:rgba(255,255,255,.85);
+  line-height:1.75;margin-bottom:8px;
+}
+.body-en{
+  font-size:.76rem;color:var(--sky);
+  line-height:1.7;
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:8px;margin-top:4px;
+}
+
+/* Read toggle */
+.read-more{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:.69rem;font-weight:600;color:var(--sky);
+  cursor:pointer;margin-top:7px;
+  background:transparent;border:none;padding:0;font-family:var(--sans);
+  transition:color .15s;
+}
+.read-more:hover{color:var(--white)}
+
+/* YouTube embed */
+.yt-wrap{
+  position:relative;padding-bottom:56.25%;height:0;
+  overflow:hidden;border-radius:10px;margin:11px 0 8px;
+  background:rgba(0,0,0,.4);
+}
+.yt-wrap iframe{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  border:none;border-radius:10px;
+}
+
+/* Business chips */
+.biz-chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.bchip{
+  background:rgba(52,209,122,.12);
+  border:1px solid rgba(52,209,122,.25);
+  border-radius:10px;padding:2px 8px;
+  font-size:.62rem;color:#90ffbe;font-weight:500;
+}
+
+/* Journalist footer */
+.j-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:10px;margin-top:10px;
+  flex-wrap:wrap;gap:8px;
+}
+.j-left{display:flex;align-items:center;gap:8px}
+.j-icon{
+  width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(255,255,255,.25),rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.82rem;flex-shrink:0;
+}
+.j-name{font-size:.73rem;font-weight:600;color:var(--white)}
+.j-role{font-size:.60rem;color:var(--dim)}
+.follow-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(24,119,242,.25);
+  border:1px solid rgba(24,119,242,.45);
+  border-radius:20px;padding:5px 12px;
+  font-size:.67rem;font-weight:700;color:#80b8ff;
+  text-decoration:none;transition:all .18s;
+  font-family:var(--sans);cursor:pointer;white-space:nowrap;
+}
+.follow-btn:hover{background:rgba(24,119,242,.45);color:var(--white)}
+
+/* ════════════════════════════
+   LOADING & EMPTY
+   ════════════════════════════ */
+.loading{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:60px 20px;gap:14px;
+  position:relative;z-index:1;
+}
+.spinner{
+  width:40px;height:40px;border-radius:50%;
+  border:3px solid rgba(255,255,255,0.15);
+  border-top-color:var(--white);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading p{color:var(--dim);font-size:.83rem}
+
+.empty-state{
+  text-align:center;padding:50px 20px;
+  position:relative;z-index:1;
+}
+.empty-state .eicon{font-size:2.4rem;margin-bottom:12px;opacity:.5}
+.empty-state p{color:var(--dim);font-size:.84rem}
+
+/* ════════════════════════════
+   CATEGORY SECTION DIVIDERS
+   ════════════════════════════ */
+.cat-section-head{
+  display:flex;align-items:center;gap:10px;
+  padding:18px 0 8px;
+}
+.cat-section-head .ch-icon{font-size:1.1rem}
+.cat-section-head h3{
+  font-family:var(--serif);
+  font-size:.95rem;font-weight:700;color:var(--white);flex:1;
+}
+.cat-section-head .ch-line{
+  flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(255,255,255,.25),transparent);
+}
+
+/* ════════════════════════════
+   BOTTOM NAV
+   ════════════════════════════ */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:rgba(8,48,110,0.97);
+  backdrop-filter:blur(16px);
+  border-top:1px solid rgba(255,255,255,0.18);
+  display:flex;align-items:center;
+  padding:0 8px;height:60px;
+  safe-area-inset-bottom:env(safe-area-inset-bottom);
+}
+.nav-item{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:3px;cursor:pointer;padding:8px 4px;
+  transition:all .18s;
+  background:transparent;border:none;
+  color:rgba(255,255,255,.45);font-family:var(--sans);
+}
+.nav-item.active{color:var(--white)}
+.nav-item .ni{font-size:1.1rem}
+.nav-item .nl{font-size:.56rem;font-weight:600;letter-spacing:.4px;text-transform:uppercase;line-height:1}
+
+/* ════════════════════════════
+   FOOTER
+   ════════════════════════════ */
+.site-footer{
+  background:linear-gradient(135deg,var(--flagdk),#04102e);
+  border-top:2px solid rgba(255,255,255,0.15);
+  padding:24px 18px 20px;text-align:center;
+  position:relative;z-index:1;
+}
+.site-footer .star-row{
+  display:flex;align-items:center;justify-content:center;
+  gap:12px;margin-bottom:12px;font-size:1.3rem;
+}
+.site-footer .fbar{height:4px;width:48px;border-radius:3px}
+.footer-name{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:3px}
+.footer-role{font-size:.63rem;color:var(--gold);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.footer-pills{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.fp{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:3px 10px;font-size:.61rem;color:rgba(255,255,255,.60)}
+.footer-copy{font-size:.61rem;color:rgba(255,255,255,.28);margin-top:8px}
+
+/* scrollbar */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:4px}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════
+     FOUNDER HERO — ALWAYS FIRST
+     ════════════════════════════ -->
+<div class="founder-hero">
+  <div class="founder-inner">
+    <div class="founder-left">
+      <div class="founder-avatar">👩‍⚕️</div>
+      <div class="founder-text">
+        <div class="fname">Zeinab Mohamed</div>
+        <div class="ftitle">⭐ Founder &amp; Director · Galmudug Hub</div>
+      </div>
+    </div>
+    <div class="founder-right">
+      <span class="founder-cred">🩺 Medical Doctor</span>
+      <span class="founder-cred">🤖 AI Expert Certification</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     STICKY HEADER
+     ════════════════════════════ -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="site-logo">★</div>
+    <div class="site-names" style="flex:1;min-width:0">
+      <h1>Xarunta Ganacsiga &amp; Wararka Galmudug</h1>
+      <div class="sub">WARARKA · GANACSIGA · SIYAASADDA</div>
+    </div>
+  </div>
+  <div class="search-box">
+    <span class="si">🔍</span>
+    <input type="text" id="searchInput" placeholder="Raadi ganacsiyo ama warartu…" oninput="applyFilters()"/>
+  </div>
+</header>
+
+<!-- ════════════════════════════
+     CATEGORY NAV
+     ════════════════════════════ -->
+<nav class="cat-nav" id="catNav">
+  <button class="cat-btn active" data-cat="all"         onclick="setTab(this)"><span class="cicon">🏠</span>Dhammaan</button>
+  <button class="cat-btn"        data-cat="wararka"     onclick="setTab(this)"><span class="cicon">📰</span>Wararka</button>
+  <button class="cat-btn"        data-cat="ganacsiga"   onclick="setTab(this)"><span class="cicon">💼</span>Ganacsiga</button>
+  <button class="cat-btn"        data-cat="siyaasadda"  onclick="setTab(this)"><span class="cicon">🏛️</span>Siyaasadda</button>
+  <button class="cat-btn"        data-cat="caafimaad"   onclick="setTab(this)"><span class="cicon">🏥</span>Caafimaad</button>
+  <button class="cat-btn"        data-cat="haditka"     onclick="setTab(this)"><span class="cicon">💬</span>Haditka</button>
+</nav>
+
+<!-- ════════════════════════════
+     SMALL SETUP NOTICE
+     ════════════════════════════ -->
+<div class="setup-banner" id="setupBanner">
+  <div class="setup-banner-head">
+    <span>⚙️ Ku Xidh Google Sheet-kaaga · Connect Your Sheet</span>
+    <button class="setup-banner-close" onclick="this.closest('.setup-banner').style.display='none'">✕</button>
+  </div>
+  <p>
+    Fur HTML-ka, ka hel <code>const CSV_URL = '...'</code> kore, ku beddel URL-kaaga CSV-ga.<br/>
+    <strong style="color:rgba(255,255,255,.8)">How:</strong> Google Sheet → File → Share → Publish to web → CSV → copy URL.<br/>
+    Columns: <code>Category</code> · <code>Title_SO</code> · <code>Title_EN</code> · <code>Content_SO</code> · <code>Content_EN</code> · <code>Video_URL</code> · <code>Journalist</code> · <code>Facebook_Link</code> · <code>Location</code> · <code>Phone</code> · <code>Date</code>
+  </p>
+</div>
+
+<!-- ════════════════════════════
+     MAIN CONTENT
+     ════════════════════════════ -->
+<main>
+  <!-- Loading -->
+  <div class="loading" id="loadingState">
+    <div class="spinner"></div>
+    <p>Waxaa la rarayo… Loading…</p>
+  </div>
+
+  <!-- Results -->
+  <div id="resultsWrap" style="display:none">
+    <div class="section-label">
+      <h2 id="sectionTitle">Dhammaan Liistada · All</h2>
+      <span class="result-count" id="countBadge">—</span>
+    </div>
+    <div class="content">
+      <div class="cards-grid" id="cardsGrid"></div>
+    </div>
+  </div>
+
+  <!-- Empty -->
+  <div class="empty-state" id="emptyState" style="display:none">
+    <div class="eicon">🔍</div>
+    <p>Waxba lama helin · No results found</p>
+  </div>
+</main>
+
+<!-- ════════════════════════════
+     FOOTER
+     ════════════════════════════ -->
+<footer class="site-footer">
+  <div class="star-row">
+    <div class="fbar" style="background:rgba(255,255,255,.5)"></div>
+    <span>★</span>
+    <div class="fbar" style="background:rgba(255,255,255,.5)"></div>
+  </div>
+  <div class="footer-name">Zeinab Mohamed</div>
+  <div class="footer-role">Aasaasaha · Founded &amp; Developed by</div>
+  <div class="footer-pills">
+    <span class="fp">🩺 Medical Doctor</span>
+    <span class="fp">🤖 AI Expert Certification</span>
+    <span class="fp">🌍 Community Health Coordinator</span>
+    <span class="fp">📍 Kisumu, Kenya</span>
+  </div>
+  <div class="footer-copy">Xarunta Ganacsiga &amp; Wararka Galmudug · © 2026 · All rights reserved</div>
+</footer>
+
+<!-- ════════════════════════════
+     BOTTOM NAV
+     ════════════════════════════ -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="setTabByKey('all',this)">
+    <span class="ni">🏠</span><span class="nl">Guriga</span>
+  </button>
+  <button class="nav-item" onclick="setTabByKey('wararka',this)">
+    <span class="ni">📰</span><span class="nl">Wararka</span>
+  </button>
+  <button class="nav-item" onclick="setTabByKey('ganacsiga',this)">
+    <span class="ni">💼</span><span class="nl">Ganacsi</span>
+  </button>
+  <button class="nav-item" onclick="setTabByKey('siyaasadda',this)">
+    <span class="ni">🏛️</span><span class="nl">Siyaasad</span>
+  </button>
+  <button class="nav-item" onclick="setTabByKey('haditka',this)">
+    <span class="ni">💬</span><span class="nl">Haditka</span>
+  </button>
+</nav>
+
+<script>
+/* ══════════════════════════════════════
+   ► PASTE YOUR GOOGLE SHEET CSV URL HERE
+   ══════════════════════════════════════
+   Steps: Google Sheet → File → Share → Publish to web
+   → choose "Comma-separated values (.csv)" → copy the URL
+   ══════════════════════════════════════ */
+const CSV_URL = 'YOUR_GOOGLE_SHEET_CSV_URL_HERE';
+
+let allRows  = [];
+let activeTab= 'all';
+
+/* ── CSV parser ── */
+function parseCSVLine(line){
+  const r=[];let c='';let q=false;
+  for(let i=0;i<line.length;i++){
+    if(line[i]==='"'){q=!q}
+    else if(line[i]===','&&!q){r.push(c.trim());c=''}
+    else{c+=line[i]}
+  }
+  r.push(c.trim());return r;
+}
+function parseCSV(text){
+  const lines=text.trim().split(/\r?\n/);
+  if(lines.length<2)return[];
+  const H=parseCSVLine(lines[0]).map(h=>h.replace(/"/g,'').trim());
+  return lines.slice(1).filter(l=>l.trim()).map(line=>{
+    const V=parseCSVLine(line);
+    const o={};H.forEach((h,i)=>{o[h]=(V[i]||'').replace(/^"|"$/g,'').trim();});
+    return o;
+  }).filter(r=>Object.values(r).some(v=>v));
+}
+
+/* ── YouTube ID ── */
+function ytID(url){
+  if(!url)return null;
+  const m=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]{11})/);
+  return m?m[1]:null;
+}
+
+/* ── Category normaliser ── */
+const catMap={
+  'wararka':'wararka','news':'wararka','war':'wararka','warka':'wararka',
+  'ganacsiga':'ganacsiga','business':'ganacsiga','ganacsi':'ganacsiga',
+  'siyaasadda':'siyaasadda','politics':'siyaasadda','siyaasad':'siyaasadda',
+  'caafimaad':'caafimaad','health':'caafimaad','caafimaadka':'caafimaad',
+  'haditka':'haditka','gossip':'haditka','hadal':'haditka','hadita':'haditka',
+};
+function normCat(raw){return catMap[(raw||'').toLowerCase().trim()]||'other'}
+
+const catMeta={
+  wararka:   {label:'📰 Wararka · News',     stripe:'linear-gradient(90deg,#ef4444,#ff8080)',  cls:'cp-wararka'},
+  siyaasadda:{label:'🏛️ Siyaasadda · Politics',stripe:'linear-gradient(90deg,#fff,#c8e0ff)', cls:'cp-siyaasadda'},
+  ganacsiga: {label:'💼 Ganacsiga · Business', stripe:'linear-gradient(90deg,#34d17a,#80ffb4)',cls:'cp-ganacsiga'},
+  caafimaad: {label:'🏥 Caafimaad · Health',   stripe:'linear-gradient(90deg,#a855f7,#d8b4fe)',cls:'cp-caafimaad'},
+  haditka:   {label:'💬 Haditka · Gossip',     stripe:'linear-gradient(90deg,#fb923c,#fed7aa)',cls:'cp-haditka'},
+  other:     {label:'📌 Kale · Other',         stripe:'linear-gradient(90deg,#6b7280,#9ca3af)',cls:'cp-other'},
+};
+
+/* ── Build card HTML ── */
+function makeCard(row, idx){
+  const cat      = normCat(row.Category||row.category||'');
+  const titleSO  = row.Title_SO   ||row.Title   ||'';
+  const titleEN  = row.Title_EN   ||'';
+  const contentSO= row.Content_SO ||row.Content ||'';
+  const contentEN= row.Content_EN ||'';
+  const vidURL   = row.Video_URL  ||row.Video   ||'';
+  const journalist=row.Journalist ||row.Author  ||'';
+  const fbLink   = row.Facebook_Link||row.Facebook||'';
+  const location = row.Location   ||'';
+  const phone    = row.Phone      ||'';
+  const date     = row.Date       ||'';
+  const videoId  = ytID(vidURL);
+  if(!titleSO&&!titleEN) return '';
+
+  const meta   = catMeta[cat]||catMeta.other;
+  const id     = 'c'+idx;
+
+  const videoBlock = videoId?`
+    <div class="yt-wrap">
+      <iframe src="https://www.youtube.com/embed/${videoId}?rel=0"
+        allowfullscreen loading="lazy"
+        allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe>
+    </div>`:'';
+
+  const bizBlock = (cat==='ganacsiga'&&(location||phone))?`
+    <div class="biz-chips">
+      ${location?`<span class="bchip">📍 ${location}</span>`:''}
+      ${phone?`<span class="bchip">📞 ${phone}</span>`:''}
+    </div>`:'';
+
+  const jFooter = journalist?`
+    <div class="j-footer">
+      <div class="j-left">
+        <div class="j-icon">${cat==='ganacsiga'?'💼':'🎙️'}</div>
+        <div>
+          <div class="j-name">${journalist}</div>
+          <div class="j-role">${cat==='ganacsiga'?'Milkiile · Owner':'Xiriiriye · Journalist'}</div>
+        </div>
+      </div>
+      ${fbLink?`<a class="follow-btn" href="${fbLink}" target="_blank" rel="noopener">👍 Raac · Follow</a>`:''}
+    </div>`:'';
+
+  const hasBody = contentSO||contentEN||videoId||bizBlock;
+
+  return `
+<div class="card" style="animation-delay:${Math.min(idx*45,600)}ms">
+  <div class="card-stripe" style="background:${meta.stripe}"></div>
+  <div class="card-inner">
+    <div class="card-meta">
+      <span class="cat-pill ${meta.cls}">${meta.label}</span>
+      ${date?`<span class="card-date">${date}</span>`:''}
+    </div>
+    <div class="card-title-so">${titleSO}</div>
+    ${titleEN?`<div class="card-title-en">${titleEN}</div>`:''}
+    ${hasBody?`
+    <div class="card-body" id="${id}_b">
+      ${bizBlock}
+      ${contentSO?`<div class="body-so">${contentSO}</div>`:''}
+      ${contentEN?`<div class="body-en">${contentEN}</div>`:''}
+      ${videoBlock}
+      ${jFooter}
+    </div>
+    <button class="read-more" onclick="toggleCard('${id}')">▼ Akhri wax badan · Read more</button>`
+    : jFooter}
+  </div>
+</div>`;
+}
+
+function toggleCard(id){
+  const b=document.getElementById(id+'_b');
+  const btn=b?.nextElementSibling;
+  if(!b||!btn)return;
+  const open=b.classList.toggle('open');
+  btn.textContent=open?'▲ Xidh · Close':'▼ Akhri wax badan · Read more';
+}
+
+/* ── Filter & render ── */
+function applyFilters(){
+  const q=(document.getElementById('searchInput').value||'').toLowerCase();
+  const cat=activeTab;
+  const filtered=allRows.filter(r=>{
+    const mc=cat==='all'||normCat(r.Category||'')===cat;
+    const mq=!q||(r._s||'').includes(q);
+    return mc&&mq;
+  });
+
+  const grid   =document.getElementById('cardsGrid');
+  const results=document.getElementById('resultsWrap');
+  const empty  =document.getElementById('emptyState');
+  const count  =document.getElementById('countBadge');
+  const title  =document.getElementById('sectionTitle');
+
+  const TL={
+    all:'Dhammaan Liistada · All',
+    wararka:'📰 Wararka · News',
+    ganacsiga:'💼 Ganacsiga · Business',
+    siyaasadda:'🏛️ Siyaasadda · Politics',
+    caafimaad:'🏥 Caafimaad · Health',
+    haditka:'💬 Haditka · Gossip',
+  };
+  title.textContent=TL[cat]||cat;
+  count.textContent=filtered.length+' item'+(filtered.length===1?'':'s');
+
+  if(!filtered.length){
+    results.style.display='none';
+    empty.style.display='block';
+    return;
+  }
+  empty.style.display='none';
+  results.style.display='block';
+  grid.innerHTML=filtered.map((r,i)=>makeCard(r,i)).join('');
+}
+
+/* ── Tab switching ── */
+function setTab(btn){
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  activeTab=btn.dataset.cat;
+  // sync bottom nav
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    n.classList.toggle('active',n.dataset&&n.onclick&&n.onclick.toString().includes("'"+activeTab+"'"));
+  });
+  applyFilters();
+}
+function setTabByKey(key,btn){
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.toggle('active',b.dataset.cat===key));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  btn.classList.add('active');
+  activeTab=key;
+  applyFilters();
+}
+
+/* ── Load CSV ── */
+async function loadData(){
+  const loading=document.getElementById('loadingState');
+  const banner =document.getElementById('setupBanner');
+  if(!CSV_URL||CSV_URL==='YOUR_GOOGLE_SHEET_CSV_URL_HERE'){
+    loading.style.display='none';
+    banner.classList.add('show');
+    loadDemo();return;
+  }
+  try{
+    const res=await fetch(CSV_URL);
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const text=await res.text();
+    const rows=parseCSV(text);
+    allRows=rows.map((r,i)=>({...r,_s:(r.Title_SO+r.Title_EN+r.Content_SO+r.Content_EN+r.Journalist+r.Category+r.Location).toLowerCase()}));
+    loading.style.display='none';
+    applyFilters();
+  }catch(e){
+    console.error('CSV error:',e);
+    loading.style.display='none';
+    banner.classList.add('show');
+    loadDemo();
+  }
+}
+
+/* ── Demo data ── */
+function loadDemo(){
+  allRows=[
+    {Category:'Wararka',    Title_SO:'Guddiga Doorashooyinka Galmudug oo shaaciyay jadwalka doorashada madaxweynaha',Title_EN:'Galmudug Election Committee Announces Presidential Election Schedule',Content_SO:'Guddiga Doorashooyinka Galmudug ayaa maanta shaaciyay jadwalka rasmi ah ee doorashada madaxweynaha ee la qorsheeyay. Sidii la filayay, doorashadu waxay dhacaysaa Oktoobar 2026. Xildhibaanno badan ayaa soo dhawaynaya go\'aanka.',Content_EN:'The Galmudug Election Committee officially announced the presidential election schedule. As anticipated, the election is scheduled for October 2026. Many lawmakers have welcomed the decision.',Journalist:'Dahir Alasow',Facebook_Link:'https://facebook.com',Video_URL:'https://youtu.be/dQw4w9WgXcQ',Date:'26 May 2026'},
+    {Category:'Ganacsiga',  Title_SO:'Hoteelka Nabad — Dhusamareeb',Title_EN:'Nabad Hotel — Dhusamareeb',Content_SO:'Hoteelka ugu fiican ee Dhusamareeb. Qolal raaxo leh, gaadiid, catering iyo dhammaan adeegyada casriga ah. Ku habboon saraakiisha, ganacsatada iyo booqdayaasha.',Content_EN:'The finest hotel in Dhusamareeb. Comfortable rooms, transport, catering and all modern services. Ideal for officials, business travellers and visitors.',Journalist:'Cabdi Maxamed',Facebook_Link:'https://facebook.com',Video_URL:'',Date:'2026',Location:'Dhusamareeb',Phone:'+252 61 000 0000'},
+    {Category:'Haditka',    Title_SO:'Wariye Dahir Alasow oo si xooggan u dhalisay dowladda federaalka barnaamijkiisa',Title_EN:'Journalist Dahir Alasow Delivers Stinging Critique of Federal Government',Content_SO:'Xiriiriye Dahir Alasow ayaa barnaamijkiisa ugu dambeeyay ku dhaliilayay xukuumadda federaalka, isagoo sheegay in masuuliyadda laga gaabiyay sidii aan hore loo arkin. Barnaamijku wuxuu si weyn uga faafay baraha bulshada, ayadoo dadku ay ka wada hadlayaan.',Content_EN:'Journalist Dahir Alasow delivered a stinging critique of the federal government on his latest broadcast, saying accountability has lapsed to an unprecedented degree. The program went widely viral on social media.',Journalist:'Dahir Alasow',Facebook_Link:'https://facebook.com',Video_URL:'',Date:'Maanta'},
+    {Category:'Siyaasadda', Title_SO:'Madaxweyne Hassan oo booqday Turkiga si uu u xoojiyo xiriirka labada dal',Title_EN:'President Hassan Visits Turkey to Strengthen Bilateral Partnership',Content_SO:'Madaxweyne Hassan Sheikh Maxamuud ayaa gaaray Ankara halkaasoo uu la kulmay Madaxweyne Erdoğan. Waxay saxiixeen heshiisyo ganacsiga, tababarka ciidanka iyo kaalmada horumarinta. Booqashadu waxay timid xilligii muhiimka ah ee heshiisyada shidaalka.',Content_EN:'President Hassan Sheikh Mohamud arrived in Ankara where he met President Erdoğan. They signed agreements on trade, military training and development aid. The visit comes at a critical time for oil sector negotiations.',Journalist:'Harun Maruf · VOA',Facebook_Link:'https://facebook.com',Video_URL:'https://youtu.be/dQw4w9WgXcQ',Date:'Shalay'},
+    {Category:'Caafimaad',  Title_SO:'HomeCare Galmudug — Adeegyada Caafimaadka Guriga ee Heerka Isbitaalka',Title_EN:'HomeCare Galmudug — Hospital-Grade Home Health Services',Content_SO:'Adeegyada caafimaadka guriga ee ugu heer sarreeya Galmudug. Waxaa ka mid ah: taageerada dialysis, oxygen therapy, daawo geynta, daryeelka ka dib qalliin, daryeelka wadnaha, iyo daryeelka waayeelka. Maaraynta waxaa laga fuliyaa Kenya.',Content_EN:'Galmudug\'s highest-standard home health services including dialysis support, oxygen therapy, medication delivery, post-operative care, cardiac monitoring and elderly care. Remotely managed from Kenya by certified professionals.',Journalist:'Zeinab Mohamed',Facebook_Link:'',Video_URL:'',Date:'2026',Location:'Dhusamareeb · Hobyo · Adado',Phone:'+254 700 000000'},
+    {Category:'Wararka',    Title_SO:'Dekedda Hobyo: Marxaladda kowaad ee dhismaha waa la dhammeeyay',Title_EN:'Hobyo Port: First Phase of Construction Successfully Completed',Content_SO:'Saraakiisha Galmudug ayaa xaqiijiyay in dhismaha marxaladda kowaad ee Dekedda Hobyo uu si guul leh u dhamaaday. Dekeddani waxay noqon doontaa hub muhiim ah oo ganacsiga iyo shidaalba loogu talagalay. La filayaa furitaankii rasmi ah 2026.',Content_EN:'Galmudug officials confirmed the first phase of Hobyo Port construction has been successfully completed. The port will become a key hub for trade and the oil sector. The official opening is expected in 2026.',Journalist:'Warbaahinta Galmudug',Facebook_Link:'https://facebook.com',Video_URL:'',Date:'Shalay'},
+    {Category:'Haditka',    Title_SO:'Harun Maruf (VOA) oo soo saaray baaritaan gaar ah oo ku saabsan maaliyaddii dowladda Galmudug',Title_EN:'Harun Maruf (VOA) Releases Exclusive Probe into Galmudug State Funds',Content_SO:'Wariye Harun Maruf oo ka tirsan VOA Somali Service ayaa soo saaray baaritaan saxaafadeed oo gaar ah oo ku saabsan maareynta lacagaha dowladda Galmudug. Warbixintu waxay ka dhalisay dood baahsan oo Soomaalida adduunka oo dhan ka dhex martay baraha bulshada.',Content_EN:'VOA Somali journalist Harun Maruf released an exclusive investigation into Galmudug state fund management. The report sparked widespread debate among Somalis globally across social media platforms.',Journalist:'Harun Maruf · VOA',Facebook_Link:'https://facebook.com',Video_URL:'',Date:'Toddobaadkan'},
+    {Category:'Ganacsiga',  Title_SO:'Xarunta Shidaalka Hobyo — Adeegyo Kala Duwan',Title_EN:'Hobyo Energy Centre — Full Service Fuel & Power',Content_SO:'Xarunta shidaalka ugu weyn ee dekedda Hobyo. Waxaan bixinaa: gaas, diesel, xaaladaha korantada, iyo taageero mashiinnada waaweyn. Ku habboon shirkadaha shidaalka iyo ganacsatada.',Content_EN:'Hobyo\'s largest fuel centre at the port. We supply: gas, diesel, electrical maintenance and support for heavy machinery. Ideal for oil companies and large businesses.',Journalist:'Xasan Cabdullahi',Facebook_Link:'https://facebook.com',Video_URL:'',Date:'2026',Location:'Hobyo Port',Phone:'+252 61 111 1111'},
+  ].map((r,i)=>({...r,_s:(r.Title_SO+r.Title_EN+r.Content_SO+r.Content_EN+r.Journalist+r.Category+(r.Location||'')).toLowerCase()}));
+  applyFilters();
+}
+
+window.addEventListener('DOMContentLoaded', loadData);
+</script>
+</body>
+</html>
